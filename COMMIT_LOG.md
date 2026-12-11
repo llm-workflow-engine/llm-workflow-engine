@@ -1,3 +1,7 @@
+### v0.23.7 - 12/11/2026
+
+* **Fri Dec 11 2026:** GPT 6.3 Astra
+
 ### v0.23.6 - 11/23/2026
 
 * **Mon Nov 23 2026:** Remove the redundant root requirements.txt
