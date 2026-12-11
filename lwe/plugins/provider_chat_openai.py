@@ -241,6 +241,9 @@ class ProviderChatOpenai(Provider):
             "gpt-6.2-sol": {
                 "max_tokens": 1047576,
             },
+            "gpt-6.3-astra": {
+                "max_tokens": 1047576,
+            },
         }
 
     def prepare_messages_method(self):
