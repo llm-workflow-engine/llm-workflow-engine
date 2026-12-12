@@ -534,10 +534,12 @@ class ApiBackend:
         """
         Set the max submission tokens.
 
-        :param max_submission_tokens: Max submission tokens
-        :type max_submission_tokens: int
-        :param force: Force setting max submission tokens
-        :type force: bool
+        :param max_submission_tokens: Max submission tokens; if None, use the
+        provider's default
+        :type max_submission_tokens: int, optional
+        :return: Tuple of success flag, effective max submission tokens, and status
+        message
+        :rtype: tuple
         """
         self.max_submission_tokens = max_submission_tokens or self.provider.max_submission_tokens()
         return (
