@@ -86,7 +86,7 @@ def pipe_editor(input_data="", suffix=None):
     """
     filepath = util.write_temp_file(input_data, suffix)
     file_editor(filepath)
-    with open(filepath, "r") as f:
+    with open(filepath, "r", encoding="utf-8") as f:
         output_data = f.read()
     try:
         os.remove(filepath)
