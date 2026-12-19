@@ -1,6 +1,8 @@
 from unittest.mock import patch
 import pytest
 import os
+import subprocess
+import sys
 from datetime import datetime
 
 from lwe.core.util import (
@@ -209,6 +211,23 @@ class TestClass:
             content = f.read()
         assert content == input_data
         os.remove(temp_path)
+
+    def test_write_temp_file_non_ascii_with_ascii_locale(self):
+        # Arabic template text crashed with UnicodeEncodeError under a
+        # cp1252 (Windows) default encoding; an ASCII locale reproduces it anywhere.
+        code = (
+            "import os, sys\n"
+            "from lwe.core.util import write_temp_file\n"
+            "p = write_temp_file('مرحبا بالعالم', suffix='md')\n"
+            "print(open(p, 'rb').read().decode('utf-8'))\n"
+            "os.remove(p)\n"
+        )
+        env = {**os.environ, "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0", "LC_ALL": "C", "PYTHONIOENCODING": "utf-8"}
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8=0", "-c", code], env=env, capture_output=True
+        )
+        assert result.returncode == 0, result.stderr.decode()
+        assert result.stdout.decode("utf-8").strip() == "مرحبا بالعالم"
 
     def test_get_package_root(self):
         config = Config(profile="test")
